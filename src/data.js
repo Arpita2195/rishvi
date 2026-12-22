@@ -12,6 +12,8 @@ const LOCAL_UPLOADS = {
   'business-consultant-color-min.webp': '/uploads/svc-business-consult.png',
   'website-development-color-min.webp': '/uploads/svc-website-dev.png',
   'image_png.webp': '/uploads/client-bourke-sports.png',
+  '2024/11/20241107-095804.png.webp': '/uploads/client-pn-home.png',
+  '2024/11/20241107-095817.png.webp': '/uploads/client-we-can-source-it.png',
   '2024/11/20241107-095822.png.webp': '/uploads/client-natural-treats.png',
   '2024/11/20241107-095828.png.webp': '/uploads/client-happy-hot-tubs.png',
   'thumbnail_image001-2-1.png.webp': '/uploads/client-big-furniture.png',
