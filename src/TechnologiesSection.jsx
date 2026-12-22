@@ -183,7 +183,7 @@ export default function TechnologiesSection() {
                 aria-hidden={cycle > 0 ? 'true' : undefined}
               >
                 <img
-                  src={`${d.up}${file}`}
+                  src={d.imgUrl(file)}
                   alt={cycle === 0 ? name : ''}
                   loading="eager"
                   decoding="async"
@@ -199,7 +199,7 @@ export default function TechnologiesSection() {
                 key={`b-${tab}-${cycle}-${name}-${idx}`}
               >
                 <img
-                  src={`${d.up}${file}`}
+                  src={d.imgUrl(file)}
                   alt=""
                   loading="eager"
                   decoding="async"

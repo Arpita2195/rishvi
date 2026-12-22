@@ -141,7 +141,7 @@ export default function LinnworksPartner({ url }) {
             <div className="partner-cert-frame">
               <div className="partner-cert-mat">
                 <img
-                  src={`${d.up}2024/08/Linnworks-Certified-Partner-Certificate-340x240-1.png.webp`}
+                  src={d.imgUrl('2024/08/Linnworks-Certified-Partner-Certificate-340x240-1.png.webp')}
                   alt="Certificate"
                   loading="lazy"
                   className="partner-cert-img"

@@ -240,7 +240,7 @@ export default function NewsSection({ url }) {
                     <div className="news-thumb-content">
                       <div className="news-thumb-left">
                         <img
-                          src={`${d.up}Rishvi-Logo-Horizontal-White-scaled.png.webp`}
+                          src={d.imgUrl('Rishvi-Logo-Horizontal-White-scaled.png.webp')}
                           alt=""
                           className="news-thumb-logo"
                           loading="lazy"

@@ -76,7 +76,7 @@ export default function Footer({ url }) {
       <div className="wrap footer-main">
         <div className="footer-brand">
           <img
-            src={`${d.up}Rishvi-Logo-Horizontal-White-scaled.png.webp`}
+            src={d.imgUrl('Rishvi-Logo-Horizontal-White-scaled.png.webp')}
             alt="Rishvi Ltd"
             className="footer-logo"
             loading="lazy"
@@ -146,14 +146,14 @@ export default function Footer({ url }) {
 
         <div className="footer-badges">
           <img
-            src={`${d.up}white-certified-partner-logo-1536x1536-1.png.webp`}
+            src={d.imgUrl('white-certified-partner-logo-1536x1536-1.png.webp')}
             alt="Certified partner"
             className="footer-badge-shield"
             loading="lazy"
           />
           <div className="footer-badge-odoo-card">
             <img
-              src={`${d.up}odoo_learning_partner_rgb.png.webp`}
+              src={d.imgUrl('odoo_learning_partner_rgb.png.webp')}
               alt="Odoo Learning Partner"
               className="footer-badge-odoo"
               loading="lazy"

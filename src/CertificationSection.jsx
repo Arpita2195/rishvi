@@ -167,7 +167,7 @@ export default function CertificationSection() {
                 <div className="cert-dots" aria-hidden="true" />
                 <div className="cert-logo-box">
                   <img
-                    src={`${d.up}${item.file}`}
+                    src={d.imgUrl(item.file)}
                     alt={item.alt}
                     loading="lazy"
                     className="cert-logo"

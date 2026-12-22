@@ -1,5 +1,27 @@
 export const site = 'https://rishvi.co.uk'
 export const up = site + '/wp-content/uploads/'
+const LOCAL_UPLOADS = {
+  'rishvi-3d-tile-1.webp': '/uploads/rishvi-3d-tile.png',
+  'HyperStock-CircleLogo-min-1.png.webp': '/uploads/hyperstock-circle.png',
+  'Linnworkscustom-CircleLogo-min.png.webp': '/uploads/linnworkscustom-circle.png',
+  'Logo-icon-01-01-1-e1769172594375.png.webp': '/uploads/effective-accountancy.png',
+  'linnworks-color-min.webp': '/uploads/svc-linnworks.png',
+  'power-platform-color-min.webp': '/uploads/svc-odoo.png',
+  'digital-marketing-color-min.webp': '/uploads/svc-digital-marketing.png',
+  'software-development-services-color-min.webp': '/uploads/svc-software-dev.png',
+  'business-consultant-color-min.webp': '/uploads/svc-business-consult.png',
+  'website-development-color-min.webp': '/uploads/svc-website-dev.png',
+  'image_png.webp': '/uploads/client-bourke-sports.png',
+  'png-logo-0B051D.avif': '/uploads/client-blanc-space.png',
+  'LGG_Logo.avif': '/uploads/client-lovely-gift.png',
+  'ffl-logo-smaller-120x91-1.png.webp': '/uploads/client-furnishings.png',
+  'AutoArt-Small.jpeg.webp': '/uploads/client-autoart.png',
+  'images-2.webp': '/uploads/client-huni.png',
+  'sweetzy123.webp': '/uploads/client-sweetzy.png',
+  'logo.svg': '/uploads/client-ukbathroomstore.png',
+  'janan.webp': '/uploads/client-janan.png',
+}
+export const imgUrl = f => LOCAL_UPLOADS[f] || up + f
 const p = s => s.split(';').map(x => x.split('|'))
 export const menu = [
   ['About Us','/about-us/',p('Career|/career/;Linnworks Developer Services|/linnworks-developer-services/;Hire Developer|/hire-developer/')],

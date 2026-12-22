@@ -241,7 +241,7 @@ export default function ClientsAndStats() {
               {d.clients.map((file, i) => (
                 <div className="clients-logo-slot" key={`a-${file}-${i}`}>
                   <img
-                    src={`${d.up}${file}`}
+                    src={d.imgUrl(file)}
                     alt="Client logo"
                     loading="eager"
                     decoding="async"
@@ -253,7 +253,7 @@ export default function ClientsAndStats() {
               {d.clients.map((file, i) => (
                 <div className="clients-logo-slot" key={`b-${file}-${i}`}>
                   <img
-                    src={`${d.up}${file}`}
+                    src={d.imgUrl(file)}
                     alt=""
                     loading="eager"
                     decoding="async"

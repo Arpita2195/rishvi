@@ -122,7 +122,7 @@ export default function FeaturedServices({ url }) {
               <a className="services-card" href={url(href)}>
                 <div className="services-icon-wrap" aria-hidden="true">
                   <img
-                    src={`${d.up}${icon}-color-min.webp`}
+                    src={d.imgUrl(`${icon}-color-min.webp`)}
                     alt=""
                     width="64"
                     height="64"

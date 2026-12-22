@@ -16,7 +16,7 @@ import useAnimations from './useAnimations'
 import * as d from './data'
 
 const url = h => /^(http|mailto|tel)/.test(h) ? h : d.site + h
-const Img = ({ f, alt = '', ...r }) => <img src={d.up + f} alt={alt} loading="lazy" {...r} />
+const Img = ({ f, alt = '', ...r }) => <img src={d.imgUrl(f)} alt={alt} loading="lazy" {...r} />
 const Btn = ({ to, children }) => <a className="btn" href={url(to)}>{children}</a>
 const Title = ({ small, children, sub }) => <div className="title head">{small && <p className="kicker">{small}</p>}<h2>{children}</h2>{sub && <p>{sub}</p>}</div>
 const Links = ({ list }) => list.map(([t, h]) => <a key={t} href={url(h)}>{t}</a>)
