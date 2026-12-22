@@ -38,6 +38,7 @@ const LOCAL_UPLOADS = {
   'Python-Symbol-scaled.png.webp': '/uploads/tech-python.png',
   'java-4-logo.svg': '/uploads/tech-java.png',
   'wordpress-logo-wordpress-icon-transparent-free-png.webp': '/uploads/tech-wordpress.png',
+  '672dfced5422c158fb5a6002_mysql-logo.png.webp': '/uploads/tech-mysql.png',
   'mongodb_thumbnail.png.webp': '/uploads/tech-mongodb.png',
   'images-1.png.webp': '/uploads/tech-mariadb.png',
   'app-115003783005.png.webp': '/uploads/tech-mssql.png',
