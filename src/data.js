@@ -26,6 +26,21 @@ const LOCAL_UPLOADS = {
   'white-certified-partner-logo-1536x1536-1.png.webp': '/uploads/linnworks-certified-shield.png',
   'odoo_learning_partner_rgb.png.webp': '/uploads/odoo-learning-partner.png',
   'Rishvi-Logo-Horizontal-White-scaled.png.webp': '/uploads/rishvi-logo-white.png',
+  'images.png.webp': '/uploads/tech-html.png',
+  'CSS3_logo_and_wordmark.svg': '/uploads/tech-css.png',
+  'image-4-1.png.webp': '/uploads/tech-js.png',
+  'react_original_wordmark_logo_icon_146375.png.webp': '/uploads/tech-react.png',
+  'bootstrap-original-wordmark.png.webp': '/uploads/tech-bootstrap.png',
+  'angular.png.webp': '/uploads/tech-angular.png',
+  'Csharp_Logo.png.webp': '/uploads/tech-csharp.png',
+  'twitter_thumb_201604_node.png.webp': '/uploads/tech-node.png',
+  'PHP-logo.svg': '/uploads/tech-php.png',
+  'Python-Symbol-scaled.png.webp': '/uploads/tech-python.png',
+  'java-4-logo.svg': '/uploads/tech-java.png',
+  'wordpress-logo-wordpress-icon-transparent-free-png.webp': '/uploads/tech-wordpress.png',
+  'mongodb_thumbnail.png.webp': '/uploads/tech-mongodb.png',
+  'images-1.png.webp': '/uploads/tech-mariadb.png',
+  'app-115003783005.png.webp': '/uploads/tech-mssql.png',
 }
 export const imgUrl = f => LOCAL_UPLOADS[f] || up + f
 const p = s => s.split(';').map(x => x.split('|'))
