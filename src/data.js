@@ -20,6 +20,12 @@ const LOCAL_UPLOADS = {
   'sweetzy123.webp': '/uploads/client-sweetzy.png',
   'logo.svg': '/uploads/client-ukbathroomstore.png',
   'janan.webp': '/uploads/client-janan.png',
+  '2024/08/Linnworks-Certified-Partner-Certificate-340x240-1.png.webp': '/uploads/linnworks-certificate.png',
+  '9138d2_05c1b6701b7b4277a30a1bfc8b2ce527mv2-1.webp': '/uploads/iso-27001.jpg',
+  'CMMI-3-scaled.webp': '/uploads/cmmi-level-3.jpg',
+  'white-certified-partner-logo-1536x1536-1.png.webp': '/uploads/linnworks-certified-shield.png',
+  'odoo_learning_partner_rgb.png.webp': '/uploads/odoo-learning-partner.png',
+  'Rishvi-Logo-Horizontal-White-scaled.png.webp': '/uploads/rishvi-logo-white.png',
 }
 export const imgUrl = f => LOCAL_UPLOADS[f] || up + f
 const p = s => s.split(';').map(x => x.split('|'))
