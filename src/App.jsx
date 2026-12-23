@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Menu, X } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import Hero from './Hero'
 import FeaturedServices from './FeaturedServices'
 import AboutUs from './AboutUs'
@@ -32,7 +32,18 @@ function Header() {
   }, [])
   return <header className={stuck ? 'stuck' : ''}><div className="wrap bar">
     <a href="#top"><img src="/logo.png" alt="Rishvi Hyper Commerce" width="158" height="46" /></a>
-    <button className="toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Menu">{open ? <X /> : <Menu />}</button>
+    <button
+      className={`toggle${open ? ' is-open' : ''}`}
+      onClick={() => setOpen(!open)}
+      aria-expanded={open}
+      aria-label={open ? 'Close menu' : 'Menu'}
+    >
+      <span className="toggle-lines" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+    </button>
     <nav className={open ? 'open' : ''}>
       {d.menu.map(([t, h, sub]) => <div className="item" key={t}><a href={url(h)}>{t}{sub && <ChevronDown size={13} strokeWidth={2.5} className="nav-caret" aria-hidden="true" />}</a>{sub && <div className="drop"><Links list={sub} /></div>}</div>)}
       <a className="btn header-support-btn" href={url('/linnworks-technical-support/')}>Support</a>
