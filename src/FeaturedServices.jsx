@@ -1,155 +1,123 @@
 import { useLayoutEffect, useRef } from 'react'
-import { CircleArrowRight } from 'lucide-react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { SplitText } from 'gsap/SplitText'
+import {
+  ArrowRight, ArrowUpRight, Workflow, Boxes, Megaphone, CodeXml, Lightbulb, Globe
+} from 'lucide-react'
 import * as d from './data'
 
-gsap.registerPlugin(ScrollTrigger, SplitText)
+gsap.registerPlugin(ScrollTrigger)
+
+// one icon per service, in the same order as data.services
+const icons = [Workflow, Boxes, Megaphone, CodeXml, Lightbulb, Globe]
 
 export default function FeaturedServices({ url }) {
-  const sectionRef = useRef(null)
-  const headerRef = useRef(null)
-  const kickerRef = useRef(null)
-  const headingRef = useRef(null)
-  const descRef = useRef(null)
-  const gridRef = useRef(null)
-  const ctaRef = useRef(null)
+  const root = useRef(null)
 
   useLayoutEffect(() => {
-    const sectionEl = sectionRef.current
-    if (!sectionEl) return
-
-    const mm = gsap.matchMedia()
     const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia()
+      const q = gsap.utils.selector(root)
+
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const split = SplitText.create(headingRef.current, {
-          type: 'lines',
-          mask: 'lines',
+        // Heading block
+        gsap.from(q('.fs-head > *'), {
+          y: 28, autoAlpha: 0, duration: .8, stagger: .1, ease: 'power3.out', clearProps: 'all',
+          scrollTrigger: { trigger: '.fs-head', start: 'top 85%', once: true }
         })
 
-        const headerTl = gsap.timeline({
-          defaults: { ease: 'power3.out' },
-          scrollTrigger: {
-            trigger: headerRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-          onComplete: () => split.revert(),
+        // Soft background glows drift at different speeds
+        gsap.utils.toArray(q('.fs-glow')).forEach((el, i) =>
+          gsap.to(el, {
+            yPercent: i % 2 ? -25 : 25, ease: 'none',
+            scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true }
+          }))
+
+        // Desktop: the arc draws itself while the cards rise into place, centre first
+        mm.add('(min-width: 981px)', () => {
+          const cards = q('.fs-card')
+          gsap.set(q('.fs-arc-line'), { strokeDasharray: 1, strokeDashoffset: 1 })
+          const tl = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: '.fs-stage', start: 'top 85%', end: 'top 25%', scrub: .8
+            }
+          })
+          tl.to(q('.fs-arc-line'), { strokeDashoffset: 0, duration: 1 }, 0)
+            .from(cards, {
+              y: 160, autoAlpha: 0, scale: .88, rotate: (i) => (i < 3 ? -4 : 4),
+              duration: .6, stagger: { each: .12, from: 'center' }, ease: 'power3.out'
+            }, .1)
+
+          // Subtle parallax: inner cards float a touch slower than outer ones
+          cards.forEach((card, i) => {
+            const depth = [-26, -14, 0, 0, -14, -26][i] ?? 0
+            gsap.fromTo(card.querySelector('.fs-card-in'), { y: 0 }, {
+              y: depth * -1, ease: 'none',
+              scrollTrigger: { trigger: '.fs-stage', start: 'top bottom', end: 'bottom top', scrub: true }
+            })
+          })
         })
 
-        headerTl
-          .from(
-            kickerRef.current,
-            { y: 16, autoAlpha: 0, duration: 0.55, clearProps: 'transform,opacity,visibility' },
-            0
-          )
-          .from(
-            split.lines,
-            { yPercent: 105, duration: 0.75, stagger: 0.09 },
-            0.1
-          )
-          .from(
-            descRef.current,
-            { y: 16, autoAlpha: 0, duration: 0.6, clearProps: 'transform,opacity,visibility' },
-            0.25
-          )
-
-        const cards = Array.from(gridRef.current.children)
-        gsap.from(cards, {
-          y: 28,
-          autoAlpha: 0,
-          duration: 0.65,
-          stagger: 0.09,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: gridRef.current,
-            start: 'top 84%',
-            once: true,
-          },
-        })
-
-        gsap.from(ctaRef.current, {
-          y: 18,
-          autoAlpha: 0,
-          duration: 0.55,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-          scrollTrigger: {
-            trigger: ctaRef.current,
-            start: 'top 92%',
-            once: true,
-          },
+        // Tablet / mobile: simple staggered reveal per card
+        mm.add('(max-width: 980px)', () => {
+          gsap.utils.toArray(q('.fs-card')).forEach((card) =>
+            gsap.from(card, {
+              y: 50, autoAlpha: 0, duration: .7, ease: 'power3.out', clearProps: 'all',
+              scrollTrigger: { trigger: card, start: 'top 90%', once: true }
+            }))
         })
       })
-    }, sectionRef)
-
-    return () => {
-      mm.revert()
-      ctx.revert()
-    }
+    }, root)
+    return () => ctx.revert()
   }, [])
 
   return (
-    <section
-      className="services-section"
-      ref={sectionRef}
-      aria-labelledby="featured-services-heading"
-    >
-      <div className="wrap">
-        <div className="services-header" ref={headerRef}>
-          <p className="services-kicker" ref={kickerRef}>
-            Featured Services
-          </p>
-          <h2
-            id="featured-services-heading"
-            className="services-heading"
-            ref={headingRef}
-          >
-            Build Audience and{' '}
-            <span className="services-accent">Grow Your Business</span>
+    <section className="fs" ref={root} aria-labelledby="featured-services-heading">
+      <div className="fs-panel">
+        <span className="fs-glow fs-glow-a" aria-hidden="true" />
+        <span className="fs-glow fs-glow-b" aria-hidden="true" />
+
+        <div className="fs-head">
+          <p className="fs-kicker">Featured Services</p>
+          <h2 id="featured-services-heading" className="fs-h">
+            Build Audience and Grow Your Business
           </h2>
-          <p className="services-sub" ref={descRef}>
+          <p className="fs-lead">
             Offering tailored solutions to meet your unique needs with our
             featured services.
           </p>
-        </div>
-
-        <div className="services-grid" ref={gridRef}>
-          {d.services.map(([icon, title, text, cta, href]) => (
-            <div className="services-card-slot" key={title}>
-              <a className="services-card" href={url(href)}>
-                <div className="services-icon-wrap" aria-hidden="true">
-                  <img
-                    src={d.imgUrl(`${icon}-color-min.webp`)}
-                    alt=""
-                    width="64"
-                    height="64"
-                    loading="lazy"
-                    className="services-icon"
-                  />
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                <span className="services-link">
-                  {cta}
-                  <CircleArrowRight
-                    className="services-arrow"
-                    size={17}
-                    strokeWidth={1.9}
-                    aria-hidden="true"
-                  />
-                </span>
-              </a>
-            </div>
-          ))}
-        </div>
-
-        <div className="services-actions" ref={ctaRef}>
-          <a className="services-btn" href={url('/services/')}>
-            View All Services
+          <a className="fs-btn" href={url('/services/')}>
+            <span>View All Services</span>
+            <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
           </a>
+        </div>
+
+        <div className="fs-stage">
+          <svg className="fs-arc" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+            <path className="fs-arc-line" pathLength="1" d="M0 12 Q500 250 1000 12" />
+          </svg>
+
+          <ul className="fs-cards">
+            {d.services.map(([, title, desc, cta, href], i) => {
+              const Icon = icons[i] || Globe
+              return (
+                <li key={title} className="fs-card">
+                  <div className="fs-card-in">
+                    <span className="fs-icon" aria-hidden="true">
+                      <Icon size={30} strokeWidth={1.5} />
+                    </span>
+                    <h3 className="fs-name">{title}</h3>
+                    <p className="fs-desc">{desc}</p>
+                    <a className="fs-cta" href={url(href)} aria-label={cta}>
+                      <span>Explore</span>
+                      <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                    </a>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </div>
     </section>

@@ -3,6 +3,17 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import * as d from './data'
+import clientLogos from './clientLogos'
+
+// Equalise visual weight: same area for every logo, clamped to the slot
+const logoStyle = file => {
+  const e = clientLogos[file]
+  if (!e) return undefined
+  const ar = e[1]
+  const w = Math.min(100, Math.sqrt(0.6 * ar) * 100 / Math.sqrt(2.6))
+  return { width: `${w.toFixed(1)}%`, maxHeight: `${Math.min(100, (w * 2.6 / ar)).toFixed(1)}%` }
+}
+const logoSrc = file => (clientLogos[file] ? clientLogos[file][0] : d.imgUrl(file))
 
 gsap.registerPlugin(ScrollTrigger, SplitText)
 
@@ -241,7 +252,8 @@ export default function ClientsAndStats() {
               {d.clients.map((file, i) => (
                 <div className="clients-logo-slot" key={`a-${file}-${i}`}>
                   <img
-                    src={d.imgUrl(file)}
+                    src={logoSrc(file)}
+                    style={logoStyle(file)}
                     alt="Client logo"
                     loading="eager"
                     decoding="async"
@@ -253,7 +265,8 @@ export default function ClientsAndStats() {
               {d.clients.map((file, i) => (
                 <div className="clients-logo-slot" key={`b-${file}-${i}`}>
                   <img
-                    src={d.imgUrl(file)}
+                    src={logoSrc(file)}
+                    style={logoStyle(file)}
                     alt=""
                     loading="eager"
                     decoding="async"

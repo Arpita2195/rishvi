@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 
 export default function LinnworksPartner({ url }) {
   const sectionRef = useRef(null)
+  const tiltRef = useRef(null)
   const copyRef = useRef(null)
   const kickerRef = useRef(null)
   const headingRef = useRef(null)
@@ -101,6 +102,32 @@ export default function LinnworksPartner({ url }) {
           }
         )
       })
+
+      // 3D tilt + moving sheen (fine pointers only)
+      mm.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)', () => {
+        const el = tiltRef.current
+        if (!el) return
+        const rx = gsap.quickTo(el, 'rotationX', { duration: 0.5, ease: 'power3.out' })
+        const ry = gsap.quickTo(el, 'rotationY', { duration: 0.5, ease: 'power3.out' })
+        const move = (e) => {
+          const r = el.getBoundingClientRect()
+          const px = (e.clientX - r.left) / r.width
+          const py = (e.clientY - r.top) / r.height
+          ry((px - 0.5) * 8)
+          rx((0.5 - py) * 6)
+          el.style.setProperty('--sx', `${px * 100}%`)
+          el.style.setProperty('--sy', `${py * 100}%`)
+          el.classList.add('is-tilt')
+        }
+        const leave = () => { rx(0); ry(0); el.classList.remove('is-tilt') }
+        el.addEventListener('pointermove', move)
+        el.addEventListener('pointerleave', leave)
+        return () => {
+          el.removeEventListener('pointermove', move)
+          el.removeEventListener('pointerleave', leave)
+          gsap.set(el, { clearProps: 'rotationX,rotationY,transform' })
+        }
+      })
     }, sectionRef)
 
     return () => {
@@ -138,6 +165,7 @@ export default function LinnworksPartner({ url }) {
         <div className="partner-visual" ref={frameRevealRef}>
           <div className="partner-glow" aria-hidden="true" />
           <div className="partner-cert-float" ref={frameFloatRef}>
+            <div className="partner-cert-tilt" ref={tiltRef}>
             <div className="partner-cert-frame">
               <div className="partner-cert-mat">
                 <img
@@ -147,6 +175,8 @@ export default function LinnworksPartner({ url }) {
                   className="partner-cert-img"
                 />
               </div>
+            </div>
+            <span className="partner-sheen" aria-hidden="true" />
             </div>
           </div>
         </div>

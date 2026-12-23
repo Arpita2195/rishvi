@@ -132,6 +132,7 @@ export default function FaqSection() {
               autoAlpha: 0,
               duration: 0.7,
               ease: 'power3.out',
+              force3D: false,
               clearProps: 'opacity,visibility',
               scrollTrigger: {
                 trigger: slots[i],
@@ -147,7 +148,7 @@ export default function FaqSection() {
             const laterCount = cards.length - 1 - i
             if (laterCount <= 0) return
 
-            const targetScale = 1 - laterCount * 0.045
+            const targetScale = 1 - laterCount * 0.02
             const nextSlot = slots[i + 1]
             const lastSlot = slots[slots.length - 1]
 
@@ -157,6 +158,7 @@ export default function FaqSection() {
               {
                 scale: targetScale,
                 ease: 'none',
+                force3D: false,
                 transformOrigin: 'top center',
                 scrollTrigger: {
                   trigger: nextSlot,
@@ -222,7 +224,7 @@ export default function FaqSection() {
                     <source srcSet="/faq-3d-visual.webp" type="image/webp" />
                     <img
                       src="/faq-3d-visual.jpg"
-                      alt="3D illustration of floating question marks, chat bubbles, and customer support headset"
+                      alt="3D illustration of floating question marks and chat bubbles"
                       width="1152"
                       height="864"
                       loading="lazy"
