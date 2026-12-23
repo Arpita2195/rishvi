@@ -34,7 +34,7 @@ export default function FeaturedServices({ url }) {
           }))
 
         // Desktop: the arc draws itself while the cards rise into place, centre first
-        mm.add('(min-width: 981px)', () => {
+        mm.add('(min-width: 1101px)', () => {
           const cards = q('.fs-card')
           gsap.set(q('.fs-arc-line'), { strokeDasharray: 1, strokeDashoffset: 1 })
           const tl = gsap.timeline({
@@ -60,7 +60,7 @@ export default function FeaturedServices({ url }) {
         })
 
         // Tablet / mobile: simple staggered reveal per card
-        mm.add('(max-width: 980px)', () => {
+        mm.add('(max-width: 1100px)', () => {
           gsap.utils.toArray(q('.fs-card')).forEach((card) =>
             gsap.from(card, {
               y: 50, autoAlpha: 0, duration: .7, ease: 'power3.out', clearProps: 'all',
