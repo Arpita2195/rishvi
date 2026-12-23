@@ -113,10 +113,14 @@ main{margin-top:0}
 }
 
 @media(max-width:768px){
-  header .bar{height:76px}
-  header .bar>a img{width:154px}
-  .network-logos{margin-left:0;gap:10px}
-  .network-pill img{height:34px}
+  .network{padding:8px 0}
+  .network .wrap{flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+  .network-label{font-size:.78rem;letter-spacing:.01em}
+  .network-logos{width:100%;margin-left:0;justify-content:center;gap:8px 10px}
+  .network-pill img{height:28px}
+  .network-linn{width:100%;margin:2px 0 0;text-align:center;font-size:.76rem}
+  header .bar{height:68px}
+  header .bar>a img{width:148px}
   .hero{min-height:clamp(520px,82svh,700px);padding:52px 0}
   .hero-bg-parallax{top:-4%;left:-2%;width:104%;height:108%}
   .hero-bg-img{object-position:66% 24%}
