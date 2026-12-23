@@ -15,6 +15,7 @@ const Hero = forwardRef(function Hero({ url }, heroRef) {
   const descRef = useRef(null)
   const ctaRef = useRef(null)
   const hasPlayedIntroRef = useRef(false)
+  const introRef = useRef(null)
 
   useLayoutEffect(() => {
     const heroEl = heroRef.current
@@ -38,10 +39,14 @@ const Hero = forwardRef(function Hero({ url }, heroRef) {
               mask: 'lines',
             })
 
+            // Paused until the hero actually scrolls into view (the logo intro
+            // section covers the first screen, so playing on mount was invisible)
             const introTl = gsap.timeline({
+              paused: true,
               defaults: { ease: 'power3.out' },
               onComplete: () => split.revert(),
             })
+            introRef.current = introTl
 
             introTl
               .fromTo(
@@ -108,6 +113,17 @@ const Hero = forwardRef(function Hero({ url }, heroRef) {
               { y: -54, autoAlpha: 0.14 },
               0
             )
+
+          // Play the entrance when the hero comes into view (created after the pin
+          // so its start position accounts for the pin spacer)
+          if (introRef.current) {
+            ScrollTrigger.create({
+              trigger: heroEl,
+              start: 'top 85%',
+              once: true,
+              onEnter: () => introRef.current && introRef.current.play(),
+            })
+          }
         }
       )
     }, heroRef)
