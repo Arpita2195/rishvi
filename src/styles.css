@@ -643,7 +643,7 @@ main{margin-top:0}
 }
 
 /* Footer redesign matching second reference */
-.site-footer{position:relative;z-index:1;padding:164px 0 0;background:linear-gradient(105deg,#2d88f8 0%,#4497FE 24%,#8168FD 56%,#B455FC 80%,#D44AFC 100%);color:#fff}
+.site-footer{position:relative;z-index:1;padding:164px 0 0;background:linear-gradient(105deg,#3a72c8 0%,#4a79d1 24%,#6e5ec7 56%,#8c56c2 80%,#9d52bd 100%);color:#fff}
 .footer-main{display:grid;grid-template-columns:1.15fr .9fr 1.05fr 1fr .9fr;gap:36px;align-items:start;padding-bottom:44px}
 .footer-logo{display:block;width:168px;height:auto;margin-bottom:18px}
 .footer-tagline{color:rgba(255,255,255,.92);font-size:.94rem;line-height:1.65;max-width:24ch;margin-bottom:22px}
