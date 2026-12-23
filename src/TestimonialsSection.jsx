@@ -207,6 +207,50 @@ export default function TestimonialsSection() {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
+  // Auto-advance every few seconds; pauses on hover/focus/drag, off-screen and hidden tabs
+  useEffect(() => {
+    const stage = stageRef.current
+    const section = sectionRef.current
+    if (!stage || !section || reducedMotion) return
+    const AUTOPLAY_MS = 7000
+    const paused = { hover: false, focus: false, visible: false }
+    let timer = 0
+    const tick = () => {
+      if (paused.hover || paused.focus || !paused.visible || document.hidden) return
+      if (dragRef.current.pointerId !== null) return
+      stepBy(1)
+    }
+    const start = () => {
+      clearInterval(timer)
+      timer = setInterval(tick, AUTOPLAY_MS)
+    }
+    const onEnter = () => { paused.hover = true }
+    const onLeave = () => { paused.hover = false; start() }
+    const onFocusIn = () => { paused.focus = true }
+    const onFocusOut = () => { paused.focus = false; start() }
+    const onDown = () => { start() }
+    stage.addEventListener('pointerenter', onEnter)
+    stage.addEventListener('pointerleave', onLeave)
+    stage.addEventListener('focusin', onFocusIn)
+    stage.addEventListener('focusout', onFocusOut)
+    stage.addEventListener('pointerup', onDown)
+    const io = new IntersectionObserver(
+      ([entry]) => { paused.visible = entry.isIntersecting },
+      { threshold: 0.35 }
+    )
+    io.observe(section)
+    start()
+    return () => {
+      clearInterval(timer)
+      io.disconnect()
+      stage.removeEventListener('pointerenter', onEnter)
+      stage.removeEventListener('pointerleave', onLeave)
+      stage.removeEventListener('focusin', onFocusIn)
+      stage.removeEventListener('focusout', onFocusOut)
+      stage.removeEventListener('pointerup', onDown)
+    }
+  }, [reducedMotion, stepBy])
+
   // Track stage width for responsive fan spacing
   useEffect(() => {
     const el = stageRef.current
