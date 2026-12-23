@@ -72,3 +72,65 @@ export const news = [
   ['Marketplace Expansion: What to Review Before Adding Another Channel','Adding a marketplace in Linnworks? What to review first: margin after fees, product data, integration, rules, despatch and stock, with a worked example.','marketplace-expansion-what-to-review-before-adding-another-channel'],
   ['Building Management Reporting Around Linnworks Data','Monthly pack built by hand from exports? How to build management reporting on Linnworks data: margin by channel, stock health and figures you can trust.','building-management-reporting-around-linnworks-data']
 ]
+export const products = [
+  {
+    id: 'hypership-ai',
+    title: 'HyperShip AI',
+    tag: 'Logistics AI',
+    description:
+      'AI-powered shipping and packaging optimisation to improve shipping efficiency and reduce operational costs.',
+    href: '/docs/hypership-ai-user-manual-for-linnworks/',
+    gradient: 'linear-gradient(128deg, #3a72c8 0%, #4a79d1 48%, #6e5ec7 100%)',
+    glow: 'rgba(58, 114, 200, 0.36)',
+  },
+  {
+    id: 'hyperstock-ai',
+    title: 'HyperStock AI',
+    tag: 'Inventory Copilot',
+    description:
+      'An AI-powered inventory assistant that helps businesses understand stock, orders and inventory data.',
+    href: '/linnworks/hyperstock-ai-hai/',
+    gradient: 'linear-gradient(128deg, #4a79d1 0%, #6e5ec7 48%, #8c56c2 100%)',
+    glow: 'rgba(110, 94, 199, 0.36)',
+  },
+  {
+    id: 'hyper-pos',
+    title: 'Hyper POS',
+    tag: 'Omnichannel Retail',
+    description:
+      'A smart point-of-sale solution that connects retail operations with inventory and order management.',
+    href: '/linnworks/hyper-pos-for-linnworks/',
+    gradient: 'linear-gradient(128deg, #6e5ec7 0%, #8c56c2 50%, #9d52bd 100%)',
+    glow: 'rgba(140, 86, 194, 0.36)',
+  },
+  {
+    id: 'hyperstock-inventory',
+    title: 'HyperStock Inventory Management',
+    tag: 'Warehouse Suite',
+    description:
+      'Simplify warehouse operations with smart inventory tracking, stock management and scanning capabilities.',
+    href: '/linnworks/hyperstock-inventory-management/',
+    gradient: 'linear-gradient(128deg, #3a72c8 0%, #4a79d1 52%, #6e5ec7 100%)',
+    glow: 'rgba(74, 121, 209, 0.36)',
+  },
+  {
+    id: 'hyperlook',
+    title: 'HyperLook for Linnworks',
+    tag: 'Revenue BI',
+    description:
+      'Get meaningful business insights through sales analytics, revenue tracking and operational reporting.',
+    href: '/linnworks/hyperlook-for-linnworks/',
+    gradient: 'linear-gradient(128deg, #4a79d1 0%, #6e5ec7 44%, #9d52bd 100%)',
+    glow: 'rgba(110, 94, 199, 0.36)',
+  },
+  {
+    id: 'linnworks-ai-agent',
+    title: 'Linnworks AI Agent',
+    tag: 'Autonomous Ops',
+    description:
+      'AI-powered operational assistance for inventory monitoring, order management and business workflows.',
+    href: '/linnworks/linnworks-ai-agent/',
+    gradient: 'linear-gradient(128deg, #3a72c8 0%, #6e5ec7 54%, #8c56c2 100%)',
+    glow: 'rgba(110, 94, 199, 0.36)',
+  },
+]

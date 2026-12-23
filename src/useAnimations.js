@@ -15,7 +15,7 @@ export default function useAnimations(ref) {
       const side = x => x
 
       // Section headings: masked line reveal
-      all(q('h2:not(.fs-h):not(.about-heading):not(.clients-heading):not(.faq-heading):not(.partner-heading):not(.testimonials-heading):not(.tech-heading):not(.news-heading):not(.cert-heading):not(.cta-heading)')).forEach(h => {
+      all(q('h2:not(.fs-h):not(.about-heading):not(.clients-heading):not(.products-heading):not(.faq-heading):not(.partner-heading):not(.testimonials-heading):not(.tech-heading):not(.news-heading):not(.cert-heading):not(.cta-heading)')).forEach(h => {
         const s = SplitText.create(h, { type: 'lines', mask: 'lines' })
         gsap.from(s.lines, { yPercent: 105, stagger: .09, duration: .8, ease: 'power3.out', scrollTrigger: at(h, 'top 88%') })
       })

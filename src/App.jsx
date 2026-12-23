@@ -5,6 +5,7 @@ import IntroReveal from "./IntroReveal";
 import FeaturedServices from "./FeaturedServices";
 import AboutUs from "./AboutUs";
 import ClientsAndStats from "./ClientsAndStats";
+import ProductsSection from "./ProductsSection";
 import FaqSection from "./FaqSection";
 import LinnworksPartner from "./LinnworksPartner";
 import TestimonialsSection from "./TestimonialsSection";
@@ -136,6 +137,8 @@ export default function App() {
         <AboutUs url={url} />
 
         <ClientsAndStats />
+
+        <ProductsSection url={url} />
 
         <FaqSection />
 
