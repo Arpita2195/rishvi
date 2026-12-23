@@ -181,24 +181,22 @@ export default function NewsSection({ url }) {
           })
 
           // Subtle scroll parallax on top illustration inside each thumbnail
-          if (desktop) {
-            artRefs.current.filter(Boolean).forEach(el => {
-              gsap.fromTo(
-                el,
-                { y: -7 },
-                {
-                  y: 7,
-                  ease: 'none',
-                  scrollTrigger: {
-                    trigger: gridRef.current,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 0.8,
-                  },
-                }
-              )
-            })
-          }
+          artRefs.current.filter(Boolean).forEach(el => {
+            gsap.fromTo(
+              el,
+              { y: -7 },
+              {
+                y: 7,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: gridRef.current,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 0.8,
+                },
+              }
+            )
+          })
         }
       )
     }, sectionRef)

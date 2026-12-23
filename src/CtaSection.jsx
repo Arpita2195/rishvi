@@ -75,44 +75,42 @@ export default function CtaSection({ url }) {
             )
 
           // Smooth, noticeable gentle floating for background orbs, rings & subtle shimmer
-          if (wide) {
-            gsap.to(orbOneRef.current, {
-              x: 56,
-              y: 28,
-              scale: 1.12,
-              duration: 5.2,
-              yoyo: true,
-              repeat: -1,
-              ease: 'sine.inOut',
-            })
-            gsap.to(orbTwoRef.current, {
-              x: -58,
-              y: -28,
-              scale: 1.12,
-              duration: 6.0,
-              yoyo: true,
-              repeat: -1,
-              ease: 'sine.inOut',
-            })
-            gsap.to(ringOneRef.current, {
-              x: -30,
-              y: 20,
-              rotation: 12,
-              duration: 7.2,
-              yoyo: true,
-              repeat: -1,
-              ease: 'sine.inOut',
-            })
-            gsap.to(ringTwoRef.current, {
-              x: 32,
-              y: -20,
-              rotation: -12,
-              duration: 8.0,
-              yoyo: true,
-              repeat: -1,
-              ease: 'sine.inOut',
-            })
-          }
+          gsap.to(orbOneRef.current, {
+            x: 56,
+            y: 28,
+            scale: 1.12,
+            duration: 5.2,
+            yoyo: true,
+            repeat: -1,
+            ease: 'sine.inOut',
+          })
+          gsap.to(orbTwoRef.current, {
+            x: -58,
+            y: -28,
+            scale: 1.12,
+            duration: 6.0,
+            yoyo: true,
+            repeat: -1,
+            ease: 'sine.inOut',
+          })
+          gsap.to(ringOneRef.current, {
+            x: -30,
+            y: 20,
+            rotation: 12,
+            duration: 7.2,
+            yoyo: true,
+            repeat: -1,
+            ease: 'sine.inOut',
+          })
+          gsap.to(ringTwoRef.current, {
+            x: 32,
+            y: -20,
+            rotation: -12,
+            duration: 8.0,
+            yoyo: true,
+            repeat: -1,
+            ease: 'sine.inOut',
+          })
         }
       )
     }, sectionRef)

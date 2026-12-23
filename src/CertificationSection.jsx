@@ -72,57 +72,40 @@ export default function CertificationSection() {
 
           const slots = slotRefs.current.filter(Boolean)
 
-          if (wide) {
-            // Emblematica-inspired entrance: Card 1 glides in from the left, Card 2 from the right with subtle tilt
-            const enterX = window.innerWidth < 960 ? 220 : 380
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: gridRef.current,
-                start: 'top 82%',
-                once: true,
-              },
-            })
+          // Emblematica-inspired entrance: Card 1 glides in from the left, Card 2 from the right with subtle tilt
+          const enterX = window.innerWidth < 641 ? 140 : window.innerWidth < 960 ? 220 : 380
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: 'top 82%',
+              once: true,
+            },
+          })
 
-            slots.forEach((slot, idx) => {
-              const fromLeft = idx === 0
-              tl.fromTo(
-                slot,
-                {
-                  x: fromLeft ? -enterX : enterX,
-                  y: 28,
-                  rotation: fromLeft ? -6 : 6,
-                  scale: 0.94,
-                  autoAlpha: 0,
-                },
-                {
-                  x: 0,
-                  y: 0,
-                  rotation: 0,
-                  scale: 1,
-                  autoAlpha: 1,
-                  duration: 0.95,
-                  ease: 'power3.out',
-                  clearProps: 'transform,opacity,visibility',
-                },
-                idx * 0.14
-              )
-            })
-          } else {
-            // Mobile: clean vertical staggered fade-up without horizontal spread
-            gsap.from(slots, {
-              y: 24,
-              autoAlpha: 0,
-              duration: 0.65,
-              stagger: 0.14,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity,visibility',
-              scrollTrigger: {
-                trigger: gridRef.current,
-                start: 'top 86%',
-                once: true,
+          slots.forEach((slot, idx) => {
+            const fromLeft = idx === 0
+            tl.fromTo(
+              slot,
+              {
+                x: fromLeft ? -enterX : enterX,
+                y: 28,
+                rotation: fromLeft ? -6 : 6,
+                scale: 0.94,
+                autoAlpha: 0,
               },
-            })
-          }
+              {
+                x: 0,
+                y: 0,
+                rotation: 0,
+                scale: 1,
+                autoAlpha: 1,
+                duration: 0.95,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity,visibility',
+              },
+              idx * 0.14
+            )
+          })
         }
       )
     }, sectionRef)

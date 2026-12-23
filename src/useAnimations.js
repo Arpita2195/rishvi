@@ -7,12 +7,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText)
 export default function useAnimations(ref) {
   useLayoutEffect(() => {
     const mm = gsap.matchMedia(ref)
-    mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 901px)' }, ({ conditions: { motion, wide } }) => {
+    mm.add({ motion: '(prefers-reduced-motion: no-preference)' }, ({ conditions: { motion } }) => {
       if (!motion) return
       const q = gsap.utils.selector(ref)
       const all = gsap.utils.toArray
       const at = (trigger, start = 'top 82%') => ({ trigger, start, once: true })
-      const side = x => (wide ? x : 0)
+      const side = x => x
 
       // Section headings: masked line reveal
       all(q('h2:not(.services-heading):not(.about-heading):not(.clients-heading):not(.faq-heading):not(.partner-heading):not(.testimonials-heading):not(.tech-heading):not(.news-heading):not(.cert-heading):not(.cta-heading)')).forEach(h => {

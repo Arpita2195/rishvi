@@ -164,23 +164,21 @@ export default function AboutUs({ url }) {
           )
 
           // Very subtle scroll-based parallax on inner media layer
-          if (desktop) {
-            gsap.fromTo(
-              videoParallaxRef.current,
-              { yPercent: -3, scale: 1.05 },
-              {
-                yPercent: 3,
-                scale: 1.08,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: sectionEl,
-                  start: 'top bottom',
-                  end: 'bottom top',
-                  scrub: 0.8,
-                },
-              }
-            )
-          }
+          gsap.fromTo(
+            videoParallaxRef.current,
+            { yPercent: -3, scale: 1.05 },
+            {
+              yPercent: 3,
+              scale: 1.08,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: sectionEl,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.8,
+              },
+            }
+          )
         }
       )
     }, sectionRef)

@@ -125,68 +125,50 @@ export default function FaqSection() {
           const slots = slotRefs.current.filter(Boolean)
           const cards = cardRefs.current.filter(Boolean)
 
-          if (stackable) {
-            // Each card gently rises into place as it enters viewport
-            cards.forEach((card, i) => {
-              gsap.from(card, {
-                y: 36,
-                autoAlpha: 0,
-                duration: 0.7,
-                ease: 'power3.out',
-                clearProps: 'opacity,visibility',
+          // Each card gently rises into place as it enters viewport
+          cards.forEach((card, i) => {
+            gsap.from(card, {
+              y: 36,
+              autoAlpha: 0,
+              duration: 0.7,
+              ease: 'power3.out',
+              clearProps: 'opacity,visibility',
+              scrollTrigger: {
+                trigger: slots[i],
+                start: 'top 88%',
+                once: true,
+              },
+            })
+          })
+
+          // Reference-style stacked depth: as each later card slides over earlier cards,
+          // previous cards subtly scale back while keeping their top edge peeking out
+          cards.forEach((card, i) => {
+            const laterCount = cards.length - 1 - i
+            if (laterCount <= 0) return
+
+            const targetScale = 1 - laterCount * 0.045
+            const nextSlot = slots[i + 1]
+            const lastSlot = slots[slots.length - 1]
+
+            gsap.fromTo(
+              card,
+              { scale: 1 },
+              {
+                scale: targetScale,
+                ease: 'none',
+                transformOrigin: 'top center',
                 scrollTrigger: {
-                  trigger: slots[i],
-                  start: 'top 88%',
-                  once: true,
+                  trigger: nextSlot,
+                  start: 'top 85%',
+                  endTrigger: lastSlot,
+                  end: 'top 160px',
+                  scrub: 0.45,
+                  invalidateOnRefresh: true,
                 },
-              })
-            })
-
-            // Reference-style stacked depth: as each later card slides over earlier cards,
-            // previous cards subtly scale back while keeping their top edge peeking out
-            cards.forEach((card, i) => {
-              const laterCount = cards.length - 1 - i
-              if (laterCount <= 0) return
-
-              const targetScale = 1 - laterCount * 0.045
-              const nextSlot = slots[i + 1]
-              const lastSlot = slots[slots.length - 1]
-
-              gsap.fromTo(
-                card,
-                { scale: 1 },
-                {
-                  scale: targetScale,
-                  ease: 'none',
-                  transformOrigin: 'top center',
-                  scrollTrigger: {
-                    trigger: nextSlot,
-                    start: 'top 85%',
-                    endTrigger: lastSlot,
-                    end: 'top 160px',
-                    scrub: 0.45,
-                    invalidateOnRefresh: true,
-                  },
-                }
-              )
-            })
-          } else {
-            // Mobile: simple clean fade-up per card without sticky stacking
-            cards.forEach((card, i) => {
-              gsap.from(card, {
-                y: 24,
-                autoAlpha: 0,
-                duration: 0.6,
-                ease: 'power3.out',
-                clearProps: 'transform,opacity,visibility',
-                scrollTrigger: {
-                  trigger: slots[i],
-                  start: 'top 90%',
-                  once: true,
-                },
-              })
-            })
-          }
+              }
+            )
+          })
         }
       )
     }, sectionRef)

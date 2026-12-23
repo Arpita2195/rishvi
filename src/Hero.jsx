@@ -76,72 +76,38 @@ const Hero = forwardRef(function Hero({ url }, heroRef) {
           }
 
           // B, C, D. Scroll-driven layered parallax & hero transition
-          if (desktop) {
-            const scrollTl = gsap.timeline({
-              defaults: { ease: 'none' },
-              scrollTrigger: {
-                trigger: heroEl,
-                start: 'top top',
-                end: '+=45%',
-                scrub: 0.6,
-                pin: true,
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
-              },
-            })
+          const scrollTl = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: heroEl,
+              start: 'top top',
+              end: '+=45%',
+              scrub: 0.6,
+              pin: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          })
 
-            scrollTl
-              .fromTo(
-                bgParallaxRef.current,
-                { yPercent: -2, scale: 1.02 },
-                { yPercent: 5, scale: 1.15 },
-                0
-              )
-              .fromTo(
-                overlayRef.current,
-                { opacity: 0.92 },
-                { opacity: 1 },
-                0
-              )
-              .fromTo(
-                copyParallaxRef.current,
-                { y: 0, autoAlpha: 1 },
-                { y: -54, autoAlpha: 0.14 },
-                0
-              )
-          } else {
-            // Mobile: lighter GPU-friendly scrub without pinning
-            gsap.fromTo(
+          scrollTl
+            .fromTo(
               bgParallaxRef.current,
-              { yPercent: -1, scale: 1.02 },
-              {
-                yPercent: 3,
-                scale: 1.07,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: heroEl,
-                  start: 'top top',
-                  end: 'bottom top',
-                  scrub: true,
-                },
-              }
+              { yPercent: -2, scale: 1.02 },
+              { yPercent: 5, scale: 1.15 },
+              0
             )
-            gsap.fromTo(
+            .fromTo(
+              overlayRef.current,
+              { opacity: 0.92 },
+              { opacity: 1 },
+              0
+            )
+            .fromTo(
               copyParallaxRef.current,
               { y: 0, autoAlpha: 1 },
-              {
-                y: -20,
-                autoAlpha: 0.75,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: heroEl,
-                  start: 'top top',
-                  end: 'bottom top',
-                  scrub: true,
-                },
-              }
+              { y: -54, autoAlpha: 0.14 },
+              0
             )
-          }
         }
       )
     }, heroRef)
