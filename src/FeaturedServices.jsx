@@ -1,12 +1,13 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { SplitText } from 'gsap/SplitText'
 import {
   ArrowRight, ArrowUpRight, Workflow, Boxes, Megaphone, CodeXml, Lightbulb, Globe
 } from 'lucide-react'
 import * as d from './data'
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger, SplitText)
 
 // one icon per service, in the same order as data.services
 const icons = [Workflow, Boxes, Megaphone, CodeXml, Lightbulb, Globe]
@@ -20,11 +21,18 @@ export default function FeaturedServices({ url }) {
       const q = gsap.utils.selector(root)
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Heading block
-        gsap.from(q('.fs-head > *'), {
-          y: 28, autoAlpha: 0, duration: .8, stagger: .1, ease: 'power3.out', clearProps: 'all',
-          scrollTrigger: { trigger: '.fs-head', start: 'top 85%', once: true }
+        // Heading block: same masked line reveal as the other sections
+        const split = SplitText.create(q('.fs-h')[0], { type: 'lines', mask: 'lines' })
+        const headTl = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          scrollTrigger: { trigger: '.fs-head', start: 'top 88%', once: true },
+          onComplete: () => split.revert()
         })
+        headTl
+          .from(q('.fs-kicker'), { y: 16, autoAlpha: 0, duration: .55, clearProps: 'all' }, 0)
+          .from(split.lines, { yPercent: 105, duration: .85, stagger: .1 }, .08)
+          .from(q('.fs-lead'), { y: 18, autoAlpha: 0, duration: .6, clearProps: 'all' }, .3)
+          .from(q('.fs-btn'), { y: 18, autoAlpha: 0, duration: .6, clearProps: 'all' }, .42)
 
         // Soft background glows drift at different speeds
         gsap.utils.toArray(q('.fs-glow')).forEach((el, i) =>
@@ -69,7 +77,15 @@ export default function FeaturedServices({ url }) {
         })
       })
     }, root)
-    return () => ctx.revert()
+
+    // Fonts / images can shift the layout after mount: recalculate trigger positions
+    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', refresh)
+    document.fonts?.ready.then(refresh)
+    return () => {
+      window.removeEventListener('load', refresh)
+      ctx.revert()
+    }
   }, [])
 
   return (
