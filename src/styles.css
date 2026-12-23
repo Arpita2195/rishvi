@@ -2316,8 +2316,8 @@ main {
 
 .faq-card {
   position: relative;
-  padding: 34px 34px 32px;
-  min-height: 290px;
+  padding: 34px;
+  min-height: 0;
   border-radius: 24px;
   background-color: var(--card-bg);
   background-image: linear-gradient(
@@ -2332,6 +2332,9 @@ main {
     0 8px 20px -8px rgba(32, 24, 64, 0.12);
   transform-origin: top center;
   will-change: transform;
+}
+.faq-card.is-open {
+  min-height: 290px;
 }
 .faq-card-top {
   display: flex;
@@ -2384,6 +2387,9 @@ main {
 }
 
 .faq-question {
+  margin-bottom: 0;
+}
+.faq-card.is-open .faq-question {
   margin-bottom: 14px;
 }
 .faq-question-btn {
@@ -2450,8 +2456,11 @@ main {
   }
   .faq-card {
     padding: 28px 26px;
-    min-height: 240px;
+    min-height: 0;
     border-radius: 20px;
+  }
+  .faq-card.is-open {
+    min-height: 240px;
   }
 }
 
@@ -2490,9 +2499,12 @@ main {
   }
   .faq-card {
     padding: 26px 22px;
-    min-height: 300px;
+    min-height: 0;
     border-radius: 20px;
     will-change: transform;
+  }
+  .faq-card.is-open {
+    min-height: 300px;
   }
 }
 
